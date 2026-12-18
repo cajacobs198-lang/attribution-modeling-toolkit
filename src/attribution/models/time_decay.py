@@ -1,4 +1,3 @@
-import math
 from collections import defaultdict
 from ..paths import UserPath
 
