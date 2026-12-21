@@ -1,6 +1,6 @@
 # attribution-modeling-toolkit
 
-Five multi-touch attribution models, implemented from first principles in pandas, with a Streamlit dashboard that lets you compare them on the same dataset. Ships with a synthetic dataset so the entire repo is runnable in two commands.
+Compare five attribution models on the same synthetic customer journeys. The CLI prints conversion credit by channel and the Streamlit dashboard plots the results.
 
 The goal is not to be "the" attribution tool. It's to be the repo a GTM engineer can hand to a stakeholder and say "here are the five models everyone argues about, on our data, run them yourself, see why they disagree."
 
@@ -20,10 +20,15 @@ Marketing leaders argue about attribution models like religious affiliations. Mo
 
 The Markov chain model is the interesting one. It captures "this channel didn't close the deal but you would have lost the deal without it." The implementation is in `src/attribution/markov.py` and is the focus of the test suite.
 
+## What changes when the model changes?
+
+On the bundled journeys, paid social gets 8 conversions under first touch and zero under last touch. Direct moves from 1 to 11. A last-touch report hides how often paid social started a journey that later ended with a direct visit or another channel. These are different allocations of the same conversions. They cannot establish which channel caused a sale.
+
 ## Quick start
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip install -e .
 python -m attribution.cli compare --input data/touchpoints.csv
 streamlit run src/attribution/dashboard.py
 ```
