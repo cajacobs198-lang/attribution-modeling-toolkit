@@ -1,6 +1,6 @@
 import pandas as pd
 import streamlit as st
-from .compare import compare
+from attribution.compare import compare
 
 st.set_page_config(page_title="Attribution comparison", layout="wide")
 st.title("Multi-touch attribution: model comparison")
@@ -17,6 +17,6 @@ st.subheader("Credit per channel, by model")
 st.dataframe(result.round(2))
 st.bar_chart(result)
 st.caption(
-    "First-touch and last-touch are extremes; Markov captures the contribution of "
-    "channels that don't close deals but enable other channels to."
+    "Each model divides credit across observed journeys. These estimates do not "
+    "establish the causal effect of a channel."
 )

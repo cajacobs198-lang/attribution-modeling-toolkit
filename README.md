@@ -18,7 +18,7 @@ Marketing leaders argue about attribution models like religious affiliations. Mo
 | **Time-decay** | Exponentially weighted by recency to conversion |
 | **Markov chain** | Removal-effect: each channel's credit = drop in conversion rate when it's removed from the graph |
 
-The Markov chain model is the interesting one. It captures "this channel didn't close the deal but you would have lost the deal without it." The implementation is in `src/attribution/markov.py` and is the focus of the test suite.
+The Markov model estimates the change in modeled conversion probability when a channel is removed. The implementation is in `src/attribution/markov.py` and is the focus of the test suite.
 
 ## What changes when the model changes?
 
@@ -33,7 +33,7 @@ python -m attribution.cli compare --input data/touchpoints.csv
 streamlit run src/attribution/dashboard.py
 ```
 
-The `compare` command outputs a per-channel credit table for all five models side-by-side. The Streamlit app lets you slice by date and channel and see how credit shifts.
+The `compare` command outputs a per-channel credit table for all five models side-by-side. The dashboard accepts a touchpoint CSV and displays a table and bar chart.
 
 ## Architecture
 
